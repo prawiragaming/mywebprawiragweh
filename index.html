@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Prawira Hidayatullah</title>
+
+  <!-- Google Fonts: Poppins untuk judul (bold & modern), Inter untuk teks biasa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Menghubungkan file CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================================================
+       CANVAS BACKGROUND
+       Canvas ini dipakai untuk menggambar partikel melayang
+       memakai JavaScript. Posisinya fixed supaya tetap diam
+       di belakang layar walau halaman di-scroll.
+  ==================================================== -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Lapisan gradient bergerak, ditaruh di atas canvas partikel -->
+  <div class="bg-gradient"></div>
+
+  <!-- ===================================================
+       NAVBAR SEDERHANA (opsional, untuk navigasi cepat)
+       + tombol ganti mode gelap/terang di paling kanan
+  ==================================================== -->
+  <nav class="navbar">
+    <span class="navbar__logo">Delux</span>
+    <div class="navbar__links">
+      <a href="#about">Tentang</a>
+      <a href="#skills">Skill</a>
+      <a href="#hobbies">Hobi</a>
+      <a href="#projects">Project</a>
+      <a href="#contact">Kontak</a>
+
+      <!-- Tombol toggle dark/light mode. Ikon matahari/bulan diatur lewat CSS -->
+      <button id="theme-toggle" class="theme-toggle" aria-label="Ganti mode gelap/terang" title="Ganti mode gelap/terang">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================
+       1. HERO SECTION
+  ==================================================== -->
+  <header class="hero" id="hero">
+    <div class="hero__inner">
+
+      <!-- Kolom kiri: nama & teks -->
+      <div class="hero__content">
+        <h1 class="hero__name">Halo,saya </h1>
+        <h1 class="hero__name"><span>Prawira Hidayatullah</span></h1>
+        <!-- Teks ini akan diisi huruf per huruf oleh script.js -->
+        <p class="hero__role">
+          <span id="typing-text"></span><span class="hero__cursor">|</span>
+        </p>
+
+        <p class="hero__tagline">
+          Siswa SMK Jurusan Rekayasa Perangkat Lunak &mdash; belajar membangun website satu baris kode setiap hari.
+        </p>
+
+        <a href="#about" class="hero__scroll-btn">Scroll ke bawah ↓</a>
+      </div>
+
+      <!-- Kolom kanan: foto profil -->
+      <div class="hero__photo-wrapper">
+        <!-- Cincin glow berdenyut di belakang foto -->
+        <div class="hero__glow-ring"></div>
+        <!-- Ganti src di bawah dengan link foto profil kamu -->
+        <img
+          src="profile.jpeg"
+          alt="Foto profil Prawira Hidayatullah"
+          class="hero__photo"
+        >
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===================================================
+       2. ABOUT ME SECTION
+  ==================================================== -->
+  <section class="section" id="about">
+    <div class="section__inner fade-in-element">
+      <h2 class="section__title"><span class="section__title-number">01.</span> Tentang Saya</h2>
+      <p class="about__text">
+        Saya adalah siswa SMK jurusan Rekayasa Perangkat Lunak (RPL) yang punya rasa ingin tahu besar
+        terhadap dunia teknologi, khususnya pengembangan website. Saat ini saya sedang belajar HTML, CSS,
+        dan JavaScript untuk membangun tampilan web yang rapi, interaktif, dan enak dilihat. Cita-cita saya
+        adalah menjadi seorang <strong>Front-End Developer</strong> profesional yang bisa mengubah ide
+        sederhana menjadi pengalaman digital yang bermanfaat bagi banyak orang. Bagi saya, setiap baris kode
+        adalah langkah kecil menuju mimpi besar itu.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       3. SKILLS SECTION
+  ==================================================== -->
+  <section class="section" id="skills">
+    <div class="section__inner fade-in-element">
+      <h2 class="section__title"><span class="section__title-number">02.</span> Kemampuan</h2>
+
+      <div class="skills__list">
+
+        <div class="skill">
+          <div class="skill__header">
+            <span>HTML</span>
+            <span class="skill__percent">90%</span>
+          </div>
+          <div class="skill__bar-track">
+            <div class="skill__bar-fill" data-level="90"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill__header">
+            <span>CSS</span>
+            <span class="skill__percent">85%</span>
+          </div>
+          <div class="skill__bar-track">
+            <div class="skill__bar-fill" data-level="85"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill__header">
+            <span>JavaScript</span>
+            <span class="skill__percent">70%</span>
+          </div>
+          <div class="skill__bar-track">
+            <div class="skill__bar-fill" data-level="70"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill__header">
+            <span>Python</span>
+            <span class="skill__percent">60%</span>
+          </div>
+          <div class="skill__bar-track">
+            <div class="skill__bar-fill" data-level="60"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill__header">
+            <span>Dasar Jaringan</span>
+            <span class="skill__percent">65%</span>
+          </div>
+          <div class="skill__bar-track">
+            <div class="skill__bar-fill" data-level="65"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       4. HOBI SECTION
+       Kartu hobi berjalan otomatis dari kanan ke kiri secara
+       terus-menerus (marquee), murni pakai CSS animation
+       supaya tetap ringan. Ganti isi & emoji sesuai hobi kamu.
+  ==================================================== -->
+  <section class="section" id="hobbies">
+    <div class="section__inner fade-in-element">
+      <h2 class="section__title"><span class="section__title-number">03.</span> Hobi</h2>
+
+      <div class="hobbies__marquee">
+        <!-- Track ini digandakan 2x di bawah supaya loop-nya mulus tanpa putus -->
+        <div class="hobbies__track">
+
+          <div class="hobby-card">
+            <span class="hobby-card__icon">💻</span>
+            <span>Ngoding</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">🎮</span>
+            <span>Main Game</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">🎧</span>
+            <span>Dengerin Musik</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">📷</span>
+            <span>Fotografi</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">🎬</span>
+            <span>Nonton Film</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">📚</span>
+            <span>Baca Artikel Tech</span>
+          </div>
+
+          <!-- Duplikat isi di atas (copy-paste persis) supaya animasi loop tidak terlihat putus -->
+          <div class="hobby-card">
+            <span class="hobby-card__icon">💻</span>
+            <span>Ngoding</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">🎮</span>
+            <span>Main Game</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">🎧</span>
+            <span>Dengerin Musik</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">📷</span>
+            <span>Fotografi</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">🎬</span>
+            <span>Nonton Film</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-card__icon">📚</span>
+            <span>Baca Artikel Tech</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       5. PORTFOLIO / PROJECTS SECTION
+       Kartu project dengan efek hover terangkat + bayangan.
+  ==================================================== -->
+  <section class="section" id="projects">
+    <div class="section__inner fade-in-element">
+      <h2 class="section__title"><span class="section__title-number">04.</span> Project</h2>
+
+      <div class="projects__grid">
+
+        <article class="project-card">
+          <div class="project-card__image" style="background-color:#0056b3;">💻</div>
+          <div class="project-card__body">
+            <h3>Website Landing Page</h3>
+            <p>Landing page sederhana untuk latihan HTML &amp; CSS dengan layout responsif.</p>
+            <div class="project-card__tags">
+              <span>HTML</span><span>CSS</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card__image" style="background-color:#023e8a;">🧮</div>
+          <div class="project-card__body">
+            <h3>Kalkulator Sederhana</h3>
+            <p>Aplikasi kalkulator berbasis JavaScript untuk melatih logika pemrograman.</p>
+            <div class="project-card__tags">
+              <span>JavaScript</span><span>DOM</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card__image" style="background-color:#0077b6;">📝</div>
+          <div class="project-card__body">
+            <h3>To-Do List App</h3>
+            <p>Aplikasi pencatat tugas harian dengan fitur tambah, hapus, dan tandai selesai.</p>
+            <div class="project-card__tags">
+              <span>JavaScript</span><span>LocalStorage</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       6. FOOTER / KONTAK
+  ==================================================== -->
+  <footer class="footer" id="contact">
+    <div class="footer__inner fade-in-element">
+      <h2 class="footer__title">Hubungi Saya!</h2>
+      <p class="footer__subtitle">Terbuka untuk kolaborasi, magang, atau sekadar diskusi seputar coding.</p>
+
+      <div class="footer__icons">
+
+
+        <a href="mailto:deluxcee@email.com" class="footer__icon" aria-label="Kirim Email" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 6.5l9.5 7 9.5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+
+        <a href="https://wa.me/6288980541581" target="_blank" rel="noopener noreferrer" class="footer__icon" aria-label="Chat WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.5 3.5A11 11 0 003.8 17.2L2.5 21.5l4.4-1.2a11 11 0 0013.6-16.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8.5 8.7c0-.4.4-.8.8-.8h.9c.3 0 .6.2.7.5l.6 1.6c.1.3 0 .6-.2.8l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.2-.2.5-.3.8-.2l1.6.6c.3.1.5.4.5.7v.9c0 .4-.4.8-.8.8-3.9 0-7.2-3.3-7.2-7.2z" fill="currentColor"/>
+          </svg>
+        </a>
+
+
+        <a href="https://github.com/prawiragaming" target="_blank" rel="noopener noreferrer" class="footer__icon" aria-label="Kunjungi GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.53 9.53 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0012 2z" fill="currentColor"/>
+          </svg>
+        </a>
+
+
+        <a href="https://instagram.com/deluxcive?igsh=Z3B4ZDdcwdnd2ZmVj" target="_blank" rel="noopener noreferrer" class="footer__icon" aria-label="Kunjungi Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/>
+          </svg>
+        </a>
+
+        <a href="https://www.roblox.com/users/5297565170/profile" target="_blank" rel="noopener noreferrer" class="footer__icon" aria-label="Kunjungi Roblox" title="Roblox">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4.2" y="7.8" width="15.6" height="15.6" rx="1.5" transform="rotate(-15 12 15.6)" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="9.8" y="13.4" width="4.4" height="4.4" transform="rotate(-15 12 15.6)" fill="currentColor"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <p class="footer__copyright">&copy; <span id="current-year"></span> Prawira Hidayatullah.</p>
+    </div>
+  </footer>
+
+  <!-- Menghubungkan file JavaScript, ditaruh di akhir body -->
+  <script src="script.js"></script>
+</body>
+</html>
